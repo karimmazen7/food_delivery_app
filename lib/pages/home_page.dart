@@ -1,0 +1,45 @@
+import 'package:flutter/material.dart';
+import 'package:food_delivery_app/models/food_item.dart';
+import 'package:food_delivery_app/widgets/food_grid_item.dart';
+
+class HomePage extends StatelessWidget {
+  const HomePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final size = MediaQuery.of(context).size;
+    return  Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(12.0),
+                child: Image.asset(
+                  'assets/images/classic_burger.jpg',
+                  height: size.height * 0.21,
+                  //width: double.infinity,
+                  fit: BoxFit.cover,
+                ),
+              ),
+               SizedBox(height: size.height * 0.03),
+              GridView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: food.length,
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  mainAxisSpacing: 20,
+                  crossAxisSpacing: 20,
+                  // childAspectRatio: 3/4
+                ),
+                itemBuilder: (context, index) =>
+                    FoodGridItem(foodItem: food[index]),
+              ),
+            ],
+          ),
+        ),
+      
+    );
+  }
+}
